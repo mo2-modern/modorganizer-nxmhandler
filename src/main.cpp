@@ -22,8 +22,7 @@ using MOBase::ToWString;
 
 static QString g_LogFileName = "";
 
-void logHandler(QtMsgType type, const QMessageLogContext& context,
-                const QString& message)
+void logHandler(QtMsgType, const QMessageLogContext&, const QString& message)
 {
   if (g_LogFileName.isEmpty()) {
     return;
@@ -263,7 +262,14 @@ static void applyChromeFix()
         handlers["excluded_schemes"] = schemes;
         docMap["protocol_handler"]   = handlers;
         QByteArray result            = QJsonDocument(docMap).toJson();
-        chromeLocalState.open(QIODevice::WriteOnly | QIODevice::Truncate);
+        if (!chromeLocalState.open(QIODevice::WriteOnly | QIODevice::Truncate)) {
+          // the usual cause is chrome still holding the file open, which is exactly
+          // what the user was just asked to avoid; saying nothing would report success
+          QMessageBox::warning(nullptr, "Apply Chrome fix",
+                               QString("Failed to write \"%1\": %2")
+                                   .arg(fileName, chromeLocalState.errorString()));
+          return;
+        }
         chromeLocalState.write(result);
         chromeLocalState.close();
         qDebug("chrome fix applied");

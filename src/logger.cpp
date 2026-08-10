@@ -9,8 +9,7 @@ namespace NxmHandler
 
 static QFile g_File;
 
-static void logHandler(QtMsgType type, const QMessageLogContext& context,
-                       const QString& message)
+static void logHandler(QtMsgType, const QMessageLogContext&, const QString& message)
 {
   if (!g_File.isOpen())
     return;
