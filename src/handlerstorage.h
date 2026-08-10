@@ -8,7 +8,7 @@
 
 struct HandlerInfo
 {
-  int ID;
+  int ID{};
   QStringList games;
   QString schema;
   QString executable;

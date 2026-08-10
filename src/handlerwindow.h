@@ -33,7 +33,7 @@ private slots:
 
 private:
   Ui::HandlerWindow* ui;
-  HandlerStorage* m_Storage;
+  HandlerStorage* m_Storage{};
 };
 
 #endif  // HANDLERWINDOW_H
